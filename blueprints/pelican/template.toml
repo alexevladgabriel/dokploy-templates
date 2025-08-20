@@ -1,0 +1,79 @@
+[variables]
+panel_domain = "${domain}"
+wings_domain = "${domain}"
+admin_email = "${email}"
+# Variables MariaDB
+db_user = "${username}"
+db_password = "${password:32}"
+db_database = "panel"
+db_root_password = "${password:32}"
+# Laravel Encryption Key
+encryption_key = "base64:${base64:32}"
+
+# Variables Wings
+uuid = "${uuid}"
+token_id = "${password:16}"
+token = "${password:64}"
+
+
+[config]
+env = [
+  "ADMIN_EMAIL=${admin_email}",
+  "APP_ENV=production",
+  "APP_DEBUG=false",
+  "APP_KEY=${encryption_key}",
+  "APP_URL=http://${panel_domain}",
+  "APP_INSTALLED=true",
+  "DB_CONNECTION=mysql",
+  "DB_DATABASE=${db_database}",
+  "DB_HOST=database",
+  "DB_USERNAME=${db_user}",
+  "DB_PASSWORD=${db_password}",
+  "DB_ROOT_PASSWORD=${db_root_password}",
+  "CACHE_DRIVER=redis",
+  "SESSION_DRIVER=redis",
+  "QUEUE_DRIVER=redis",
+  "REDIS_HOST=cache",
+  "REDIS_USER=redis",
+]
+
+[[config.mounts]]
+filePath = "config.yml"
+content = """debug: false
+uuid: ${uuid}
+token_id: ${token_id}
+token: ${token}
+api:
+  host: 0.0.0.0
+  port: 8080
+  ssl:
+    enabled: false
+    cert: /etc/letsencrypt/live/${panel_domain}/fullchain.pem
+    key: /etc/letsencrypt/live/${panel_domain:wq}/privkey.pem
+  upload_limit: 256
+system:
+  data: /var/lib/pelican/volumes
+  sftp:
+    bind_port: 2022
+docker:
+  network:
+    interfaces:
+      v4:
+        subnet: 172.32.0.0/16
+        gateway: 172.32.0.1
+      v6:
+        subnet: fdba:17c8:6c94::/64
+        gateway: fdba:17c8:6c94::1011
+allowed_mounts: []
+remote: 'http://${panel_domain}'
+"""
+
+[[config.domains]]
+serviceName = "panel"
+port = 80
+host = "${panel_domain}"
+
+[[config.domains]]
+serviceName = "wings"
+port = 8080
+host = "${wings_domain}"

@@ -851,6 +851,19 @@
     "tags": ["kanban"]
   },
   {
+    "id": "pelican",
+    "name": "Pelican",
+    "version": "latest",
+    "description": "From prehistoric to peak performance: Pelican takes flight!",
+    "logo": "pelican.png",
+    "links": {
+      "github": "https://github.com/pelican-dev/panel",
+      "website": "https://pelican.dev",
+      "docs": "https://pelican.dev/docs"
+    },
+    "tags": ["self-hosted", "open-source", "management"]
+  },
+  {
     "id": "pterodactyl",
     "name": "Pterodactyl",
     "version": "latest",
